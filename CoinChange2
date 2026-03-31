@@ -1,0 +1,74 @@
+//Memoization- 0-1 knapsack
+
+//dp[ind][T]=number of ways to make amount T using coins[0..ind]
+//We choose DP size based on changing variables (states) in recursion.
+
+//index - Goes from 0 to n-1
+//Total values = n
+
+//Target - Goes from 0 to amount
+//Total values = amount + 1
+
+class Solution {
+    public int change(int amount, int[] coins) {
+        int n = coins.length;
+        int dp[][] = new int[n][amount+1];
+        for(int row[]:dp){
+            Arrays.fill(row,-1);
+        }
+        return count(coins,n-1,amount,dp);
+    }
+    public static int count(int arr[],int ind,int T,int dp[][]){
+        if(ind == 0){
+            if(T%arr[0] == 0) return 1;
+            else return 0;
+        }
+
+        if(dp[ind][T]!=-1){
+            return dp[ind][T];
+        }
+
+        int notTaken = count(arr,ind-1,T,dp);
+        int taken = 0;
+        if(arr[ind] <= T){
+            taken = count(arr,ind,T-arr[ind],dp);  // infinite times same coin can choose
+        }
+        return  dp[ind][T] =  taken+notTaken;
+    }
+}
+Time Complexity (TC)
+States: n × amount
+Each state is computed once
+TC=O(n×amount)
+TC = O(n × amount)
+SC = O(n*amount) + O(n) = O(n*amount)  // dp array + recursion stack 
+
+
+// tabulation approach
+class Solution {
+    public int change(int amount, int[] arr) {
+        int n = arr.length;
+        int dp[][] = new int[n][amount+1]; 
+         // index=n, any value=value+1, just like in climbing stairs for value  n, size is n+1
+        // initialize base condition
+        for(int i=0;i<=amount;i++){
+            if(i%arr[0]==0){
+                dp[0][i]=1;
+            }// else condition is automatically filled zero
+        }
+
+        for(int ind=1;ind<n;ind++){
+            for(int target=0;target<=amount;target++){
+                int notTaken = dp[ind-1][target];
+                int taken=0;
+                if(arr[ind]<=target){
+                    taken = dp[ind][target-arr[ind]];
+                }
+                dp[ind][target] = taken+notTaken;
+            }
+        }
+        return dp[n-1][amount];
+    }
+}
+Time Complexity: O(N*T), as There are two nested loops.
+Space Complexity: O(N*T), as We are using an external array of size ‘N*T’. Stack Space is eliminated.
