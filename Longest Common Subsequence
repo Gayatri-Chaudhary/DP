@@ -1,0 +1,27 @@
+// recursion approach
+class Solution {
+    public int longestCommonSubsequence(String text1, String text2) {
+        return LCS(text1, text2,text1.length(),text2.length());
+    }
+    public int LCS(String str1, String str2, int i,int j){
+        if(i==0 || j==0){
+              return 0;
+        }
+
+        if(str1.charAt(i-1)==str2.charAt(j-1)){
+            return 1+LCS(str1,str2,i-1,j-1);
+        }
+        else{
+            return Math.max(LCS(str1,str2,i-1,j) , LCS(str1,str2,i,j-1));
+        }
+
+    }
+}
+TC - O(2^(n + m))
+SC - O(n + m) 
+Why?
+Due to recursion stack depth
+In worst case, you go:
+either i → 0
+or j → 0
+So maximum stack depth = n + m
